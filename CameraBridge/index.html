@@ -75,8 +75,12 @@
             margin: 0 auto;
         }
 
+        .overview .figure {
+            max-width: 720px;
+        }
+
         .overview .figure:first-child {
-            max-width: 850px;
+            max-width: 640px;
         }
 
         .figure img {
@@ -108,6 +112,10 @@
         .results {
             display: grid;
             gap: 32px;
+        }
+
+        .results .figure {
+            max-width: 760px;
         }
 
         figcaption {
@@ -152,7 +160,7 @@
 
         <div class="overview">
             <figure class="figure">
-                <img src="図1.png" alt="Camera image formation from scene radiance through the sensor and ISP to an sRGB image" width="850" height="440">
+                <img src="図1.png?v=ae9eebe" alt="Camera image formation from scene radiance through the sensor and ISP to an sRGB image" width="1810" height="934">
             </figure>
             <figure class="figure">
                 <img src="図2.png" alt="Few-shot unpaired translation from smartphone RAW images to target-camera sRGB images using a small target reference set" width="1784" height="554">
