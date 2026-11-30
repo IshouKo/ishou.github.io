@@ -145,6 +145,12 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
+        .project-image img.camera-bridge-image {
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #ffffff;
+        }
+
         .project-content {
             flex: 1;
         }
@@ -886,7 +892,7 @@
 
         <div class="project-card">
             <div class="project-image">
-                <img src="CameraBridge/ISP.png?v=fbcb3ab" alt="CameraBridge few-shot unpaired RAW-to-sRGB translation overview" width="2216" height="1554" loading="lazy">
+                <img class="camera-bridge-image" src="CameraBridge/ISP.png?v=fbcb3ab" alt="CameraBridge few-shot unpaired RAW-to-sRGB translation overview" width="2216" height="1554" loading="lazy">
             </div>
             <div class="project-content">
                 <div class="project-title" data-i18n="works.cameraBridge.title">CameraBridge: 少数・非ペアデータによるカメラ間の色再現</div>
