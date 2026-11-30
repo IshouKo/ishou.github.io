@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CameraBridge: Few-Shot Unpaired Cross-Camera Color Rendering</title>
+    <meta name="description" content="CameraBridge reproduces a target camera's color rendering in RAW-to-sRGB conversion using limited unpaired data, with evaluations on MAI and ZRR.">
+    <style>
+        :root {
+            --ink: #172033;
+            --muted: #5f6f89;
+            --line: #dce4ef;
+            --paper: #ffffff;
+            --accent: #2563eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.62;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        .page {
+            width: min(1040px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .hero {
+            padding: 58px 0 34px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        h1 {
+            max-width: 980px;
+            margin: 0 auto;
+            font-size: 3rem;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: 0;
+            overflow-wrap: break-word;
+        }
+
+        .overview {
+            display: grid;
+            gap: 28px;
+            padding-bottom: 34px;
+        }
+
+        .figure {
+            width: 100%;
+            min-width: 0;
+            margin: 0 auto;
+        }
+
+        .overview .figure:first-child {
+            max-width: 850px;
+        }
+
+        .figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        section {
+            padding: 34px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        h2 {
+            margin: 0 0 18px;
+            font-size: 1.7rem;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .abstract {
+            max-width: 900px;
+            margin: 0 auto;
+            color: #303b52;
+            font-size: 1.04rem;
+            text-align: justify;
+        }
+
+        .results {
+            display: grid;
+            gap: 32px;
+        }
+
+        figcaption {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 0.94rem;
+            text-align: center;
+        }
+
+        footer {
+            padding: 26px 14px 42px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                width: calc(100% - 28px);
+            }
+
+            .hero {
+                padding-top: 34px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .abstract {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <a class="back-link" href="../#works">Back to portfolio</a>
+            <h1>CameraBridge: Few-Shot Unpaired Cross-Camera Color Rendering</h1>
+        </header>
+
+        <div class="overview">
+            <figure class="figure">
+                <img src="図1.png" alt="Camera image formation from scene radiance through the sensor and ISP to an sRGB image" width="850" height="440">
+            </figure>
+            <figure class="figure">
+                <img src="図2.png" alt="Few-shot unpaired translation from smartphone RAW images to target-camera sRGB images using a small target reference set" width="1784" height="554">
+            </figure>
+        </div>
+
+        <section aria-labelledby="abstract-heading">
+            <h2 id="abstract-heading">Abstract</h2>
+            <p class="abstract">
+                Cameras differ in their color rendering, brightness, and tonal characteristics, creating image quality gaps when switching between devices. CameraBridge investigates converting RAW images captured by a smartphone or another source camera into sRGB images that reproduce the appearance of a different target camera. The research focuses on a few-shot, unpaired setting, where only limited training data are available and neither image alignment nor matched subjects are required. Evaluations on the MAI and ZRR datasets assess reconstruction accuracy, structural similarity, perceptual quality, and color fidelity across different training set sizes. With 200 training examples on MAI, CameraBridge achieves 22.57 dB PSNR, 0.823 SSIM, 0.188 LPIPS, and 7.82 CIEDE2000 color difference, compared with 21.71 dB, 0.800, 0.285, and 8.54 for the SPP baseline. On ZRR with 500 examples, it achieves 20.40 dB PSNR versus 20.00 dB for SPP. These results demonstrate improved cross-camera color fidelity and perceptual quality using limited unpaired data.
+            </p>
+        </section>
+
+        <section aria-labelledby="results-heading">
+            <h2 id="results-heading">Results</h2>
+            <div class="results">
+                <figure class="figure">
+                    <img src="results1.png" alt="PSNR comparison on MAI across training set sizes for CameraBridge and the two unpaired baselines" width="1310" height="706" loading="lazy">
+                    <figcaption>MAI: reconstruction quality across training set sizes.</figcaption>
+                </figure>
+                <figure class="figure">
+                    <img src="results2.png" alt="PSNR comparison on ZRR across training set sizes for CameraBridge and the two unpaired baselines" width="1310" height="706" loading="lazy">
+                    <figcaption>ZRR: reconstruction quality across training set sizes.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+    <footer>CameraBridge project page.</footer>
+</body>
+</html>
