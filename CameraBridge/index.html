@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CameraBridge: Few-Shot Unpaired Cross-Camera Color Rendering</title>
+    <title>CameraBridge: Few-Shot Unpaired Cross-Camera Color and Domain Translation</title>
     <meta name="description" content="CameraBridge reproduces a target camera's color rendering in RAW-to-sRGB conversion using limited unpaired data, with evaluations on MAI and ZRR.">
     <style>
         :root {
@@ -155,7 +155,7 @@
     <main class="page">
         <header class="hero">
             <a class="back-link" href="../#works">Back to portfolio</a>
-            <h1>CameraBridge: Few-Shot Unpaired Cross-Camera Color Rendering</h1>
+            <h1>CameraBridge: Few-Shot Unpaired Cross-Camera Color and Domain Translation</h1>
         </header>
 
         <div class="overview">
@@ -170,7 +170,7 @@
         <section aria-labelledby="abstract-heading">
             <h2 id="abstract-heading">Abstract</h2>
             <p class="abstract">
-                Cameras differ in their color rendering, brightness, and tonal characteristics, creating image quality gaps when switching between devices. CameraBridge investigates converting RAW images captured by a smartphone or another source camera into sRGB images that reproduce the appearance of a different target camera. The research focuses on a few-shot, unpaired setting, where only limited training data are available and neither image alignment nor matched subjects are required. Evaluations on the MAI and ZRR datasets assess reconstruction accuracy, structural similarity, perceptual quality, and color fidelity across different training set sizes. With 200 training examples on MAI, CameraBridge achieves 22.57 dB PSNR, 0.823 SSIM, 0.188 LPIPS, and 7.82 CIEDE2000 color difference, compared with 21.71 dB, 0.800, 0.285, and 8.54 for the SPP baseline. On ZRR with 500 examples, it achieves 20.40 dB PSNR versus 20.00 dB for SPP. These results demonstrate improved cross-camera color fidelity and perceptual quality using limited unpaired data.
+                In biometric authentication, including face and iris recognition, and in spoofing detection, even small differences in color and image quality can affect recognition accuracy. Camera models frequently change due to hardware costs and practical convenience, introducing differences in color rendering, brightness, and tonal characteristics. However, collecting paired images across different cameras with aligned viewpoints and matching subjects is difficult, making it costly to adapt to each new camera. Motivated by this challenge, CameraBridge investigates converting RAW images captured by a smartphone or another source camera into sRGB images that reproduce the appearance of a different target camera. The research focuses on a few-shot, unpaired setting, where only limited training data are available and neither image alignment nor matched subjects are required. Evaluations on the MAI and ZRR datasets assess reconstruction accuracy, structural similarity, perceptual quality, and color fidelity across different training set sizes. With 200 training examples on MAI, CameraBridge achieves 22.57 dB PSNR, 0.823 SSIM, 0.188 LPIPS, and 7.82 CIEDE2000 color difference, compared with 21.71 dB, 0.800, 0.285, and 8.54 for the SPP baseline. On ZRR with 500 examples, it achieves 20.40 dB PSNR versus 20.00 dB for SPP. These results demonstrate improved cross-camera color fidelity and perceptual quality using limited unpaired data.
             </p>
         </section>
 
